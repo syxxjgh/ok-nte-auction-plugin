@@ -13,7 +13,7 @@
 
 - **不要与带内置拍卖的旧 fork 同时启用**, 请先换用官方原版 `BnanZ0/ok-nte` 再安装本插件。
 - 任务配置存储文件名保持不变, 可直接沿用原有 `configs/AutoBidAuctionTask.json`。
-- 任务在侧边栏/任务列表中的分组名称会由插件 `manifest.json` 的 `script_name`(`自动拍卖`)决定。
+- 任务已固定归属主「任务」页的 `都市闲趣` 分组, 不单独占用左侧导航栏。
 - 本插件运行时依赖宿主主程序提供 `src.tasks.BaseNTETask`、`src.tasks.NTEOneTimeTask`、`src.scene.PositionMap`、`src.utils.clock`、`src.utils.image_utils`。若未来官方修改上述接口, 只需在本仓库适配并推送新 `v*` tag 重新发布即可。
 
 ## 本地打包与测试
@@ -22,7 +22,7 @@
 
 ```powershell
 # 打包 .okscript
-d:\code\ok-nte\.venv\Scripts\python.exe scripts\build_plugin.py --version 1.0.0
+d:\code\ok-nte\.venv\Scripts\python.exe scripts\build_plugin.py --version 1.0.1
 
 # 运行测试
 $env:PYTHONPATH = "d:\code\ok-nte"

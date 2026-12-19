@@ -27,6 +27,7 @@ from .auction import sell as auction_sell
 from .auction import sell_red as auction_sell_red
 from .auction import settle as auction_settle
 from .auction import welfare as auction_welfare
+from .auction.group_lock import FixedGroup, inline_task_tab
 from .auction.layout import (
     RE_BID,
     RE_BID_PANEL,
@@ -88,6 +89,9 @@ class AutoBidAuctionTask(NTEOneTimeTask, BaseNTETask):
     (options / layout / price), 本类直接按名导入使用, 不再保留类级别名;
     出售 / 低保 / 回场的行为常量定义在各自的子包模块里。
     """
+
+    # 插件加载后宿主会把 group_name 改成 script_name, 这里锁回主任务页原有分组。
+    group_name = FixedGroup("都市闲趣")
 
     # 轮次末尾出售流程的总预算。出售是收尾动作, 不该像拍卖阶段那样吃掉整轮 600 秒
     # (预算构成见 auction-notes 5.7); 出售域自己的常量见 auction_sell。
@@ -1613,3 +1617,9 @@ class AutoBidAuctionTask(NTEOneTimeTask, BaseNTETask):
     def _is_warehouse_open(self, boxes: AuctionBoxes) -> bool:
         """检测藏品仓库界面是否还在, 实现见 auction_sell.is_warehouse_open。"""
         return auction_sell.is_warehouse_open(self, boxes)
+
+
+try:  # 侧栏导航钩子失败不能连累任务本体
+    inline_task_tab("auto_bid_auction")
+except Exception:
+    pass

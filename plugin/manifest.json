@@ -1,7 +1,7 @@
 {
   "file_name": "auto_bid_auction",
   "script_name": "自动拍卖",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "tasks": [
     ["AutoBidAuctionTask", "AutoBidAuctionTask"]
   ]
