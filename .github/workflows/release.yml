@@ -1,0 +1,43 @@
+name: Release Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Plugin version to stamp into manifest.json (e.g. 1.0.1)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out plugin repository
+        uses: actions/checkout@v4
+
+      - name: Build .okscript archive
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            RAW_VER="${{ inputs.version }}"
+          else
+            RAW_VER="${GITHUB_REF_NAME}"
+          fi
+          VER="${RAW_VER#v}"
+          echo "VERSION=${VER}" >> "$GITHUB_ENV"
+          echo "TAG_NAME=v${VER}" >> "$GITHUB_ENV"
+          python3 scripts/build_plugin.py --version "$VER" --output dist/auto_bid_auction.okscript
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG_NAME }}
+          name: AutoBidAuction ${{ env.TAG_NAME }}
+          files: dist/auto_bid_auction.okscript
+          fail_on_unmatched_files: true
+          generate_release_notes: true
